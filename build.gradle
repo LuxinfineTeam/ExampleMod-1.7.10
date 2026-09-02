@@ -1,13 +1,13 @@
 buildscript {
 	repositories {
-		mavenCentral()
+		maven { url 'https://jitpack.io' }
 		maven {
 			name 'forge'
 			url 'https://maven.minecraftforge.net'
 		}
 	}
 	dependencies {
-		classpath('com.anatawa12.forge:ForgeGradle:1.2-1.1.+') {
+		classpath('com.github.LuxinfineTeam.ForgeGradle-1_2:ForgeGradle:main-SNAPSHOT') {
 			changing = true
 		}
 	}
@@ -15,17 +15,16 @@ buildscript {
 
 apply plugin: 'forge'
 
-dependencies {
-	implementation fileTree(include: ['*.jar'], dir: 'lib')
+[compileJava, compileTestJava]*.options*.encoding = 'UTF-8'
+java {
+	targetCompatibility = JavaVersion.VERSION_1_8
+	sourceCompatibility = JavaVersion.VERSION_1_8
 }
 
-[compileJava, compileTestJava]*.options*.encoding = 'UTF-8'
-
-sourceCompatibility = '1.8'
-targetCompatibility = '1.8'
-
 version = "1.0"
-archivesBaseName = "ExampleMod"
+base {
+	archivesName = 'ExampleMod'
+}
 
 minecraft {
 	version = "1.7.10-10.13.4.1614-1.7.10"
